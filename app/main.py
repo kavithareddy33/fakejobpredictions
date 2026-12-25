@@ -8,6 +8,9 @@ import joblib
 import io
 import re
 import shutil
+import os
+
+os.environ["OMP_THREAD_LIMIT"] = "1"
 
 app = FastAPI(
     title="Fake Job Posting Detection API",
@@ -55,16 +58,10 @@ def preprocess_image(image):
 
     image = image.convert("RGB")
 
-    width, height = image.size
+    if image.width < 1000:
+        image = image.resize((image.width * 2, image.height * 2))
 
-    if width < 1800:
-        scale = 3
-    else:
-        scale = 2
-
-    image = image.resize(
-        (width * scale, height * scale)
-    )
+    image.thumbnail((1600, 2400))
 
     gray = ImageOps.grayscale(image)
 
@@ -83,39 +80,13 @@ def extract_text_from_image(image):
 
     processed_image = preprocess_image(image)
 
-    texts = []
-
-    configurations = [
-        "--oem 3 --psm 6",
-        "--oem 3 --psm 3",
-        "--oem 3 --psm 11"
-    ]
-
-    for config in configurations:
-
-        try:
-
-            text = pytesseract.image_to_string(
-                processed_image,
-                config=config
-            )
-
-            if text and text.strip():
-                texts.append(text)
-
-        except Exception:
-            pass
-
-    if not texts:
-        return ""
-
-    best_text = max(
-        texts,
-        key=lambda text:
-        len(re.findall(r"\b\w+\b", text))
+    text = pytesseract.image_to_string(
+        processed_image,
+        config="--oem 1 --psm 3",
+        timeout=120
     )
 
-    return clean_text(best_text)
+    return clean_text(text)
 
 
 def calculate_text_statistics(text):
@@ -360,7 +331,7 @@ def predict(job: JobPosting):
 
 
 @app.post("/predict-image")
-async def predict_image(
+def predict_image(
     file: UploadFile = File(...)
 ):
 
@@ -380,7 +351,7 @@ async def predict_image(
             )
         }
 
-    contents = await file.read()
+    contents = file.file.read()
 
     if not contents:
 
