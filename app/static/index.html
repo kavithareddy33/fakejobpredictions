@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobShield AI | Fake Job Detection</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <div class="logo-icon">JS</div>
+                <div class="logo-text">
+                    <span>JobShield</span>
+                    <small>AI</small>
+                </div>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="detect.html">Detect Job</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="detect.html" class="nav-button">
+                Check a Job
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- ================= HERO ================= -->
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-container">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        AI-Powered Job Safety
+                    </div>
+
+                    <h1>
+                        Detect
+                        <span>Fake Job Postings</span>
+                        Before They Waste Your Time
+                    </h1>
+
+                    <p>
+                        JobShield AI analyzes job postings using machine learning
+                        and natural language processing to help identify potentially
+                        fraudulent job opportunities.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="detect.html" class="primary-button">
+                            Check a Job
+                            <span>→</span>
+                        </a>
+
+                        <a href="#how-it-works" class="secondary-button">
+                            How It Works
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust">
+
+                        <div class="trust-item">
+                            <strong>17K+</strong>
+                            <span>Job Records</span>
+                        </div>
+
+                        <div class="trust-divider"></div>
+
+                        <div class="trust-item">
+                            <strong>ML</strong>
+                            <span>Powered Detection</span>
+                        </div>
+
+                        <div class="trust-divider"></div>
+
+                        <div class="trust-item">
+                            <strong>24/7</strong>
+                            <span>Online Analysis</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HERO VISUAL -->
+
+                <div class="hero-visual">
+
+                    <div class="visual-glow"></div>
+
+                    <div class="scan-card">
+
+                        <div class="scan-header">
+
+                            <div class="scan-title">
+                                <div class="shield-icon">✓</div>
+
+                                <div>
+                                    <strong>JobShield AI</strong>
+                                    <span>Threat Analysis</span>
+                                </div>
+                            </div>
+
+                            <div class="online-status">
+                                <span></span>
+                                Online
+                            </div>
+
+                        </div>
+
+
+                        <div class="scan-job">
+
+                            <div class="job-icon">
+                                💼
+                            </div>
+
+                            <div class="job-info">
+                                <strong>Software Engineer</strong>
+                                <span>Technology Company</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="analysis-box">
+
+                            <div class="analysis-top">
+                                <span>AI Analysis</span>
+                                <span class="analysis-percent">94%</span>
+                            </div>
+
+                            <div class="progress-bar">
+                                <div class="progress-value"></div>
+                            </div>
+
+                            <div class="analysis-status">
+                                <span class="status-check">✓</span>
+                                Low fraud indicators detected
+                            </div>
+
+                        </div>
+
+
+                        <div class="feature-list">
+
+                            <div class="feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Job description analyzed</span>
+                            </div>
+
+                            <div class="feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>Company information checked</span>
+                            </div>
+
+                            <div class="feature-item">
+                                <span class="feature-check">✓</span>
+                                <span>ML classification completed</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card floating-card-one">
+                        <span class="floating-icon">🛡️</span>
+                        <div>
+                            <strong>Protected</strong>
+                            <small>AI Verified</small>
+                        </div>
+                    </div>
+
+
+                    <div class="floating-card floating-card-two">
+                        <strong>98%</strong>
+                        <small>Detection Accuracy</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STATS ================= -->
+
+        <section class="stats-section">
+
+            <div class="section-container stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div>
+                        <strong>17,880</strong>
+                        <span>Job postings analyzed</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🤖</div>
+                    <div>
+                        <strong>Machine Learning</strong>
+                        <span>Intelligent classification</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div>
+                        <strong>Instant</strong>
+                        <span>Prediction results</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🔒</div>
+                    <div>
+                        <strong>Job Safety</strong>
+                        <span>Fraud awareness</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROBLEM ================= -->
+
+        <section class="problem-section">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">
+                        THE PROBLEM
+                    </span>
+
+                    <h2>
+                        Not every job opportunity is what it seems.
+                    </h2>
+
+                    <p>
+                        Fake job postings can look legitimate and may contain
+                        convincing company descriptions, attractive salaries and
+                        professional-looking requirements.
+                    </p>
+
+                </div>
+
+
+                <div class="problem-grid">
+
+                    <div class="problem-card">
+                        <div class="problem-number">01</div>
+                        <h3>Fake Opportunities</h3>
+                        <p>
+                            Fraudulent postings can imitate genuine employment
+                            opportunities and attract job seekers.
+                        </p>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-number">02</div>
+                        <h3>Misleading Information</h3>
+                        <p>
+                            Suspicious descriptions, requirements and company
+                            information can be difficult to identify manually.
+                        </p>
+                    </div>
+
+                    <div class="problem-card">
+                        <div class="problem-number">03</div>
+                        <h3>Time & Risk</h3>
+                        <p>
+                            Applying to fraudulent jobs can waste time and expose
+                            applicants to unnecessary risks.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="how-section" id="how-it-works">
+
+            <div class="section-container">
+
+                <div class="section-heading center-heading">
+
+                    <span class="section-label">
+                        HOW IT WORKS
+                    </span>
+
+                    <h2>
+                        Three simple steps to analyze a job
+                    </h2>
+
+                    <p>
+                        JobShield AI turns a job posting into an ML prediction
+                        in just a few simple steps.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+                        <div class="step-icon">
+                            📝
+                        </div>
+
+                        <h3>
+                            Enter Job Details
+                        </h3>
+
+                        <p>
+                            Provide the job title, description, requirements,
+                            company information and other available details.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step-connector">
+                        →
+                    </div>
+
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+                        <div class="step-icon">
+                            🧠
+                        </div>
+
+                        <h3>
+                            AI Analysis
+                        </h3>
+
+                        <p>
+                            Our trained machine learning model analyzes the
+                            submitted job information and identifies patterns.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step-connector">
+                        →
+                    </div>
+
+
+                    <div class="step-card">
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+                        <div class="step-icon">
+                            🛡️
+                        </div>
+
+                        <h3>
+                            Get Your Result
+                        </h3>
+
+                        <p>
+                            Receive a prediction indicating whether the posting
+                            appears real or potentially fraudulent.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TECHNOLOGY ================= -->
+
+        <section class="technology-section">
+
+            <div class="section-container">
+
+                <div class="technology-content">
+
+                    <div>
+
+                        <span class="section-label">
+                            THE TECHNOLOGY
+                        </span>
+
+                        <h2>
+                            Built with machine learning
+                        </h2>
+
+                        <p>
+                            JobShield AI uses a supervised machine learning
+                            classification approach trained on real-world job
+                            posting data.
+                        </p>
+
+                        <a href="about.html" class="text-link">
+                            Learn about the project →
+                        </a>
+
+                    </div>
+
+
+                    <div class="technology-cards">
+
+                        <div class="tech-card">
+                            <span>01</span>
+                            <h3>Natural Language Processing</h3>
+                            <p>
+                                Job descriptions are transformed into useful
+                                numerical features using TF-IDF.
+                            </p>
+                        </div>
+
+                        <div class="tech-card">
+                            <span>02</span>
+                            <h3>Logistic Regression</h3>
+                            <p>
+                                A classification model predicts whether a
+                                posting is real or fraudulent.
+                            </p>
+                        </div>
+
+                        <div class="tech-card">
+                            <span>03</span>
+                            <h3>FastAPI</h3>
+                            <p>
+                                The trained model is served through a FastAPI
+                                prediction endpoint.
+                            </p>
+                        </div>
+
+                        <div class="tech-card">
+                            <span>04</span>
+                            <h3>Interactive Dashboard</h3>
+                            <p>
+                                Results and project statistics can be presented
+                                through a dedicated dashboard.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CTA ================= -->
+
+        <section class="cta-section">
+
+            <div class="cta-container">
+
+                <div>
+
+                    <span class="section-label">
+                        READY TO CHECK?
+                    </span>
+
+                    <h2>
+                        Check a job posting before you apply.
+                    </h2>
+
+                    <p>
+                        Use JobShield AI to analyze a job posting and get an
+                        ML-powered prediction.
+                    </p>
+
+                </div>
+
+                <a href="detect.html" class="cta-button">
+                    Analyze a Job
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="section-container footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo footer-logo">
+                    <div class="logo-icon">JS</div>
+
+                    <div class="logo-text">
+                        <span>JobShield</span>
+                        <small>AI</small>
+                    </div>
+                </a>
+
+                <p>
+                    An ML-powered system for detecting potentially fraudulent
+                    job postings.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Navigation</h4>
+
+                <a href="index.html">Home</a>
+                <a href="detect.html">Detect Job</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="about.html">About</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Project</h4>
+
+                <a href="about.html">Technology</a>
+                <a href="about.html">Dataset</a>
+                <a href="about.html">ML Models</a>
+                <a href="contact.html">Team</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Get Started</h4>
+
+                <a href="detect.html">Check a Job</a>
+                <a href="dashboard.html">View Dashboard</a>
+                <a href="contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="section-container footer-bottom-inner">
+
+                <span>
+                    © 2026 JobShield AI. Academic ML Project.
+                </span>
+
+                <span>
+                    Fake Job Posting Detection
+                </span>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detect Job | JobShield AI</title>
+
+    <link rel="stylesheet" href="detect.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">🛡️</span>
+        <span>JobShield <strong>AI</strong></span>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/detect.html" class="active">Detect Job</a>
+        <a href="/dashboard.html">Dashboard</a>
+    </nav>
+
+</header>
+
+
+<main class="page-container">
+
+    <!-- PAGE HEADER -->
+
+    <section class="page-header">
+
+        <span class="eyebrow">
+            AI-POWERED DETECTION
+        </span>
+
+        <h1>
+            Analyze a Job Posting
+        </h1>
+
+        <p>
+            Upload a screenshot or image of a job posting.
+            Our OCR and machine learning system will extract,
+            analyze, and classify the posting.
+        </p>
+
+    </section>
+
+
+    <!-- UPLOAD -->
+
+    <section class="upload-card">
+
+        <div
+            class="upload-area"
+            id="uploadArea"
+        >
+
+            <div class="upload-icon">
+                📄
+            </div>
+
+            <h2>
+                Upload Job Posting
+            </h2>
+
+            <p>
+                Drag and drop your job-posting image here
+            </p>
+
+            <p class="small-text">
+                or
+            </p>
+
+            <label
+                for="fileInput"
+                class="upload-button"
+            >
+                Choose Image
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                hidden
+            >
+
+            <p class="file-info">
+                Supported: JPG, JPEG, PNG, WEBP
+            </p>
+
+        </div>
+
+
+        <!-- IMAGE PREVIEW -->
+
+        <div
+            class="preview-section"
+            id="previewSection"
+            style="display: none;"
+        >
+
+            <div class="section-heading">
+
+                <span>
+                    IMAGE PREVIEW
+                </span>
+
+                <h2>
+                    Uploaded Job Posting
+                </h2>
+
+            </div>
+
+            <div class="image-preview-wrapper">
+
+                <img
+                    id="imagePreview"
+                    alt="Job posting preview"
+                >
+
+            </div>
+
+            <div class="preview-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="removeButton"
+                >
+                    Remove Image
+                </button>
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="analyzeButton"
+                >
+                    Analyze Job Posting
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOADING -->
+
+    <section
+        class="loading-card"
+        id="loadingCard"
+        style="display: none;"
+    >
+
+        <div class="loader"></div>
+
+        <h3>
+            Analyzing Job Posting...
+        </h3>
+
+        <p>
+            Extracting text and running the machine learning model.
+        </p>
+
+    </section>
+
+
+    <!-- RESULTS -->
+
+    <section
+        class="result-section"
+        id="resultSection"
+        style="display: none;"
+    >
+
+        <div class="result-header">
+
+            <span class="eyebrow">
+                AI ANALYSIS RESULT
+            </span>
+
+            <h2>
+                Job Posting Analysis
+            </h2>
+
+            <p>
+                The uploaded posting has been analyzed using
+                OCR, text processing, and machine learning.
+            </p>
+
+        </div>
+
+
+        <!-- PREDICTION -->
+
+        <div class="result-card">
+
+            <div class="result-left">
+
+                <span class="result-label">
+                    PREDICTION
+                </span>
+
+                <div
+                    class="prediction"
+                    id="prediction"
+                >
+                    --
+                </div>
+
+                <p
+                    class="prediction-description"
+                    id="predictionDescription"
+                >
+                    --
+                </p>
+
+            </div>
+
+
+            <div class="confidence-box">
+
+                <span>
+                    MODEL CONFIDENCE
+                </span>
+
+                <strong id="confidence">
+                    0%
+                </strong>
+
+                <div class="confidence-bar">
+
+                    <div
+                        id="confidenceFill"
+                        class="confidence-fill"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RISK ASSESSMENT -->
+
+        <div class="risk-card">
+
+            <div class="risk-title">
+
+                <span>
+                    ⚠️
+                </span>
+
+                <div>
+
+                    <span class="result-label">
+                        RISK ASSESSMENT
+                    </span>
+
+                    <h3 id="riskLevel">
+                        --
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <p id="riskDescription">
+                --
+            </p>
+
+        </div>
+
+
+        <!-- TEXT STATISTICS -->
+
+        <div class="analysis-grid">
+
+            <div class="stat-card">
+
+                <span>
+                    WORDS
+                </span>
+
+                <strong id="wordCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    CHARACTERS
+                </span>
+
+                <strong id="characterCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    SENTENCES
+                </span>
+
+                <strong id="sentenceCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <span>
+                    TEXT ANALYZED
+                </span>
+
+                <strong>
+                    OCR
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- MODEL EXPLANATION -->
+
+        <div class="analysis-card">
+
+            <div class="section-heading">
+
+                <span>
+                    MODEL EXPLANATION
+                </span>
+
+                <h2>
+                    Analysis Summary
+                </h2>
+
+            </div>
+
+            <div
+                class="explanation-list"
+                id="explanationList"
+            ></div>
+
+        </div>
+
+
+        <!-- OCR OUTPUT -->
+
+        <div class="ocr-card">
+
+            <div class="section-heading">
+
+                <span>
+                    OCR OUTPUT
+                </span>
+
+                <h2>
+                    Extracted Job Posting Text
+                </h2>
+
+            </div>
+
+            <div
+                class="ocr-text"
+                id="ocrText"
+            >
+                --
+            </div>
+
+        </div>
+
+
+        <!-- NEW ANALYSIS -->
+
+        <div class="new-analysis">
+
+            <button
+                type="button"
+                class="primary-button"
+                id="newAnalysisButton"
+            >
+                Analyze Another Job
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ERROR -->
+
+    <section
+        class="error-card"
+        id="errorCard"
+        style="display: none;"
+    >
+
+        <div class="error-icon">
+            ⚠️
+        </div>
+
+        <h3>
+            Analysis Failed
+        </h3>
+
+        <p id="errorMessage">
+            Something went wrong.
+        </p>
+
+        <button
+            type="button"
+            class="secondary-button"
+            id="errorRetryButton"
+        >
+            Try Again
+        </button>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <strong>
+                JobShield AI
+            </strong>
+
+            <p>
+                Intelligent fake job posting detection.
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                ML-powered • OCR-enabled • Explainable
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

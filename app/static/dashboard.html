@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | JobShield AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🛡️</span>
+                <span>JobShield <strong>AI</strong></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/detect.html">Detect Job</a>
+                <a href="/dashboard.html" class="active">Dashboard</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+            </div>
+
+            <a href="/detect.html" class="nav-button">
+                Check Job
+            </a>
+
+        </div>
+    </nav>
+
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+
+        <div class="dashboard-header-content">
+
+            <span class="section-tag">AI ANALYTICS</span>
+
+            <h1>
+                Job Safety
+                <span>Dashboard</span>
+            </h1>
+
+            <p>
+                Explore the performance and insights of the JobShield AI
+                fake job posting detection system.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Statistics -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-container">
+
+            <div class="stats-grid">
+
+                <div class="dashboard-card stat-card">
+                    <div class="stat-icon">📊</div>
+
+                    <div>
+                        <span class="stat-label">Dataset Size</span>
+                        <h2>17,880</h2>
+                        <p>Job postings analyzed</p>
+                    </div>
+                </div>
+
+
+                <div class="dashboard-card stat-card">
+                    <div class="stat-icon">🎯</div>
+
+                    <div>
+                        <span class="stat-label">Accuracy</span>
+                        <h2>96.8%</h2>
+                        <p>Overall model accuracy</p>
+                    </div>
+                </div>
+
+
+                <div class="dashboard-card stat-card">
+                    <div class="stat-icon">🔍</div>
+
+                    <div>
+                        <span class="stat-label">ROC-AUC</span>
+                        <h2>98.4%</h2>
+                        <p>Classification performance</p>
+                    </div>
+                </div>
+
+
+                <div class="dashboard-card stat-card">
+                    <div class="stat-icon">⚠️</div>
+
+                    <div>
+                        <span class="stat-label">Fake Jobs</span>
+                        <h2>866</h2>
+                        <p>Fraudulent postings in dataset</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Model Performance -->
+    <section class="dashboard-section light-section">
+
+        <div class="dashboard-container">
+
+            <div class="section-heading">
+
+                <span class="section-tag">MODEL PERFORMANCE</span>
+
+                <h2>
+                    Classification
+                    <span>Performance</span>
+                </h2>
+
+                <p>
+                    JobShield AI uses machine learning to identify suspicious
+                    job postings from their textual information.
+                </p>
+
+            </div>
+
+
+            <div class="performance-grid">
+
+                <!-- Accuracy -->
+                <div class="performance-card">
+
+                    <div class="performance-top">
+                        <span>Accuracy</span>
+                        <strong>96.8%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 96.8%;"></div>
+                    </div>
+
+                    <p>
+                        Percentage of correctly classified job postings.
+                    </p>
+
+                </div>
+
+
+                <!-- Precision -->
+                <div class="performance-card">
+
+                    <div class="performance-top">
+                        <span>Precision</span>
+                        <strong>61.5%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 61.5%;"></div>
+                    </div>
+
+                    <p>
+                        Measures how many predicted fake jobs were actually fake.
+                    </p>
+
+                </div>
+
+
+                <!-- Recall -->
+                <div class="performance-card">
+
+                    <div class="performance-top">
+                        <span>Recall</span>
+                        <strong>89.6%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 89.6%;"></div>
+                    </div>
+
+                    <p>
+                        Measures how many actual fake jobs were detected.
+                    </p>
+
+                </div>
+
+
+                <!-- F1 -->
+                <div class="performance-card">
+
+                    <div class="performance-top">
+                        <span>F1 Score</span>
+                        <strong>72.9%</strong>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 72.9%;"></div>
+                    </div>
+
+                    <p>
+                        Balanced measure of precision and recall.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Confusion Matrix -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-container">
+
+            <div class="section-heading">
+
+                <span class="section-tag">CLASSIFICATION RESULTS</span>
+
+                <h2>
+                    Confusion
+                    <span>Matrix</span>
+                </h2>
+
+            </div>
+
+
+            <div class="matrix-wrapper">
+
+                <div class="matrix-card">
+
+                    <div class="matrix-title">
+                        <span></span>
+                        <span>Predicted Real</span>
+                        <span>Predicted Fake</span>
+                    </div>
+
+
+                    <div class="matrix-row">
+
+                        <div class="matrix-label">
+                            Actual Real
+                        </div>
+
+                        <div class="matrix-cell true-negative">
+                            <strong>3306</strong>
+                            <small>True Negative</small>
+                        </div>
+
+                        <div class="matrix-cell false-positive">
+                            <strong>97</strong>
+                            <small>False Positive</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="matrix-row">
+
+                        <div class="matrix-label">
+                            Actual Fake
+                        </div>
+
+                        <div class="matrix-cell false-negative">
+                            <strong>18</strong>
+                            <small>False Negative</small>
+                        </div>
+
+                        <div class="matrix-cell true-positive">
+                            <strong>155</strong>
+                            <small>True Positive</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="matrix-info">
+
+                    <h3>What does this mean?</h3>
+
+                    <p>
+                        The confusion matrix shows how the model performs
+                        when distinguishing real job postings from fake ones.
+                    </p>
+
+                    <div class="matrix-point">
+                        <strong>3,306</strong>
+                        <span>real jobs correctly identified</span>
+                    </div>
+
+                    <div class="matrix-point">
+                        <strong>155</strong>
+                        <span>fake jobs correctly identified</span>
+                    </div>
+
+                    <div class="matrix-point">
+                        <strong>18</strong>
+                        <span>fake jobs incorrectly classified as real</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Technology -->
+    <section class="dashboard-section dark-dashboard">
+
+        <div class="dashboard-container">
+
+            <div class="section-heading dark-heading">
+
+                <span class="section-tag">TECHNOLOGY</span>
+
+                <h2>
+                    How the Model
+                    <span>Works</span>
+                </h2>
+
+                <p>
+                    The system combines natural language processing and
+                    machine learning to analyze job postings.
+                </p>
+
+            </div>
+
+
+            <div class="technology-grid">
+
+                <div class="tech-card">
+
+                    <div class="tech-number">01</div>
+
+                    <h3>Text Processing</h3>
+
+                    <p>
+                        Job title, company profile, description,
+                        requirements and benefits are combined into
+                        a single text representation.
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-number">02</div>
+
+                    <h3>TF-IDF</h3>
+
+                    <p>
+                        Important words and phrases are converted into
+                        numerical features using TF-IDF vectorization.
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-number">03</div>
+
+                    <h3>Logistic Regression</h3>
+
+                    <p>
+                        A supervised classification model predicts whether
+                        a job posting is real or potentially fraudulent.
+                    </p>
+
+                </div>
+
+
+                <div class="tech-card">
+
+                    <div class="tech-number">04</div>
+
+                    <h3>Prediction</h3>
+
+                    <p>
+                        The trained model returns a classification and
+                        confidence score for the submitted job posting.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="dashboard-cta">
+
+        <div class="dashboard-container">
+
+            <div class="cta-box">
+
+                <div>
+                    <span class="section-tag">READY TO CHECK?</span>
+
+                    <h2>
+                        Is this job posting
+                        <span>safe?</span>
+                    </h2>
+
+                    <p>
+                        Submit a job posting and let JobShield AI analyze it.
+                    </p>
+                </div>
+
+                <a href="/detect.html" class="cta-button">
+                    Check a Job →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+
+                <a href="/" class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <span>JobShield <strong>AI</strong></span>
+                </a>
+
+                <p>
+                    AI-powered protection against fraudulent
+                    job postings.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <a href="/">Home</a>
+                <a href="/detect.html">Detect Job</a>
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 JobShield AI. Fake Job Posting Detection System.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
